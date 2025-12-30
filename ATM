@@ -1,0 +1,62 @@
+class BankAccount :
+    def __init__(self,Balance,pin):
+        self.pin = pin
+        self.Balance = Balance
+    def check_pin(self):
+        return self.pin == enter_pin
+    def check_Balance(self):
+        print(f"Your Account Balance is {self.Balance}")
+    def Withdraw(self):
+        a = int(input(f"Enter Amount To Withdraw :"))
+        if a < self.Balance :
+            pass
+            self.Balance -= a 
+            print("Your Current Balance IS :",self.Balance)
+        else :
+            print("Low Balance..")
+    def Deposit(self):
+        b = int(input("Enter Amount To Deposite :"))
+        self.Balance += b
+        print("Your Current Balance is :",self.Balance)
+
+user = BankAccount(pin=145,Balance=60000)
+
+print("    -- WELCOME TO DS CO-OPERATIVE BANK --")
+print("    -- PLEASE ENTER YOUR CARD --"'\n')
+
+enter_pin = int(input("Please Enter Your Pin :"))
+
+if not user.check_pin():
+    print("Invalid Pin.")
+    exit()
+
+while True:
+    
+    print("  --  ")
+    ans = int(input("PRESS : 1 FOR CHECK BELENCE" "\n"
+    "        2 FOR WITHDRAW" "\n"
+    "        3 FOR DEPOSITE" "\n"
+    "        4 FOR EXIT  : "))
+
+    if ans == 1 :
+        print("Checking Balance..")
+        user.check_Balance()
+        break
+
+    elif ans == 2 :
+        print("Withdrawl Selected..")
+        user.Withdraw()
+        break
+
+    elif ans == 3 :
+        print("Deposit Selected..")
+        user.Deposit()       
+        break
+  
+    elif ans == 4 :
+        print("Exit Selectd..")    
+        break
+
+    else :
+        print("Invalid Option")
+
